@@ -1,2 +1,2 @@
 # SiCP3
-Simulateur de chaine de pendules couplés
+Portage de SiCP2 (c, SDL2) vers SiCP3 (c++, SDL3).
