@@ -62,13 +62,20 @@ bool Graphique::traiterEvenement(const SDL_Event& e) {
     return true;
 }
 
-void Graphique::afficherChaine(const modele::Chaine& chaine) {
+void Graphique::afficherChaine(const modele::Chaine& chaine, int menuSelectionne) {
     SDL_SetRenderDrawColor(rendu_, 20, 20, 40, 255);
     SDL_RenderClear(rendu_);
 
     // Menus de taille fixe.
-    for (const Menu& menu : menus_) {
-        menu.dessiner(rendu_);
+    for (std::size_t i = 0; i < menus_.size(); ++i) {
+        menus_[i].dessiner(rendu_);
+        if (static_cast<int>(i) == menuSelectionne) {
+            // Soulignage du menu sélectionné.
+            SDL_SetRenderDrawColor(rendu_, 255, 255, 255, 255);
+            const SDL_FRect& r = menus_[i].rect();
+            const SDL_FRect bas = { r.x, r.y + r.h - 4.0f, r.w, 4.0f };
+            SDL_RenderFillRect(rendu_, &bas);
+        }
     }
 
     // La zone graphique occupe la place restante, à droite du menu gauche.

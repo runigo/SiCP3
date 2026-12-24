@@ -26,8 +26,12 @@ public:
     /// Gère aussi le redimensionnement de la fenêtre.
     bool traiterEvenement(const SDL_Event& e);
 
+    /// Menus, pour le test de survol du contrôleur souris.
+    const std::vector<Menu>& menus() const { return menus_; }
+
     /// Affiche les menus (taille fixe) puis la chaîne.
-    void afficherChaine(const modele::Chaine& chaine);
+    /// menuSelectionne est souligné s'il est positif.
+    void afficherChaine(const modele::Chaine& chaine, int menuSelectionne = -1);
 
 private:
     /// Recalcule les ancrages des menus après redimensionnement.

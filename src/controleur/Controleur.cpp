@@ -5,6 +5,7 @@
 #include <iostream>
 
 #include "controleur/ControleurClavier.hpp"
+#include "controleur/ControleurSouris.hpp"
 #include "interface/Graphique.hpp"
 #include "modele/Chaine.hpp"
 #include "modele/Options.hpp"
@@ -26,13 +27,21 @@ int Controleur::executer() {
     chaine.initialiser(0.1);
 
     ControleurClavier clavier;
+    ControleurSouris souris;
 
+    int menuSelectionne = -1;
     bool enMarche = true;
     while (enMarche) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_KEY_DOWN) {
                 enMarche = clavier.traiter(e.key.key, chaine);
+            }
+            if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
+                e.type == SDL_EVENT_MOUSE_BUTTON_UP ||
+                e.type == SDL_EVENT_MOUSE_WHEEL) {
+                menuSelectionne = souris.traiter(e, graphique.menus(),
+                                                 chaine.systeme());
             }
             if (!graphique.traiterEvenement(e)) {
                 enMarche = false;
@@ -42,7 +51,7 @@ int Controleur::executer() {
             chaine.evoluer(options.dt);
         }
         graphique.afficherChaine(chaine);
-        SDL_Delay(160);
+        SDL_Delay(16);
     }
     return 0;
 }

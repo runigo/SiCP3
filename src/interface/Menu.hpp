@@ -18,6 +18,8 @@ public:
 
     float largeur() const { return rect_.w; }
     float hauteur() const { return rect_.h; }
+    
+    const SDL_FRect& rect() const { return rect_; }
 
 private:
     SDL_FRect rect_;
